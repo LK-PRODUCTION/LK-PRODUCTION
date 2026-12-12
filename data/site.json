@@ -1,0 +1,85 @@
+{
+  "nom": "LK Production",
+  "slogan": "Studio d'enregistrement, de création et de diffusion de contenus multimédia",
+  "whatsapp": "24162910876",
+  "devise": "FCFA",
+  "bio_lk_production": "LK Production est un studio d'enregistrement, un label et une structure de diffusion de contenus multimédia. Nous accompagnons les artistes de A à Z : création du beat, enregistrement, mix, mastering, distribution sur les plateformes et promotion sur TikTok. Notre mission : faire grandir les talents et porter leur musique au bon public.",
+  "bio_lk_beatz": "LK Beatz est un beatmaker et ingénieur du son basé au Gabon. Il compose des instrumentaux sur mesure, du rap aux sonorités tradi-modernes et gospel. Chaque prod porte sa signature : « Prod By LK Beatz ». Il assure aussi la prise de voix, le mix et le mastering pour donner à chaque morceau un son professionnel.",
+  "reseaux": {
+    "lk_production": {
+      "YouTube": "https://www.youtube.com/@Lk_production_241",
+      "Spotify": "https://open.spotify.com/artist/3bTh6BMhCzZ5UX0UfpkxEh",
+      "TikTok": "https://www.tiktok.com/@lk.prod_newg",
+      "Facebook": "https://www.facebook.com/profile.php?id=100086926034652"
+    },
+    "lk_beatz": {
+      "YouTube": "https://www.youtube.com/@lkbeatz241",
+      "Spotify": "https://open.spotify.com/artist/3NJeDul6UBluOJhdKABrAq",
+      "TikTok": "https://www.tiktok.com/@lk_beatz.flp",
+      "Facebook": "https://www.facebook.com/lkbeatz241"
+    }
+  },
+  "logo": "assets/logo.png",
+  "email": "Lkproduction34@gmail.com",
+  "credits": [
+    [
+      "Prod By Lk Beatz",
+      "pour chaque beat"
+    ],
+    [
+      "By Lk Beatz",
+      "pour le mix, le mastering et l'enregistrement"
+    ]
+  ],
+  "licences": [
+    [
+      "Licence d'utilisation (MP3)",
+      "30 000 FCFA. Vendue à plusieurs artistes, pas de publication sur les plateformes de streaming."
+    ],
+    [
+      "Licence exclusive (WAV)",
+      "80 000 FCFA + 20 % des revenus générés par le morceau. Piste par piste selon les besoins du client."
+    ]
+  ],
+  "distribution": {
+    "intro": "Fais entendre ta musique sur toutes les plateformes de streaming : Spotify, Apple Music, YouTube, Amazon Music, Deezer, Tidal et bien d'autres.",
+    "avantages": [
+      "Chaîne YouTube certifiée",
+      "Compte Spotify artiste certifié",
+      "Compte Apple Music for Artists",
+      "Contrat renouvelable après 1 an"
+    ],
+    "packs": [
+      {
+        "nom": "Pack Standard",
+        "commission": "20 %",
+        "lignes": [
+          "Single : 7 000 FCFA",
+          "EP (1 à 7 titres) : 25 000 FCFA",
+          "Album (8 titres et +) : 50 000 FCFA",
+          "Ouverture du compte : 20 000 FCFA"
+        ]
+      },
+      {
+        "nom": "Pack Pro",
+        "commission": "10 %",
+        "lignes": [
+          "Single : 10 000 FCFA",
+          "EP (1 à 7 titres) : 35 000 FCFA",
+          "Album (8 titres et +) : 70 000 FCFA",
+          "Ouverture du compte : 20 000 FCFA"
+        ]
+      },
+      {
+        "nom": "Contrat de distribution",
+        "commission": "30 %",
+        "lignes": [
+          "Licence exclusive, monde entier",
+          "Ouverture du compte : 20 000 FCFA"
+        ]
+      }
+    ],
+    "cadeau": "Distribution du premier single gratuite à l'ouverture du compte"
+  },
+  "goatcounter": ""
+}

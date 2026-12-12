@@ -1,0 +1,166 @@
+{
+  "lk_production": {
+    "youtube": {
+      "abonnes": null,
+      "vues": null,
+      "videos": null,
+      "maj": null
+    },
+    "facebook": {
+      "abonnes": null,
+      "maj": null
+    },
+    "tiktok": {
+      "abonnes": null,
+      "jaime": null,
+      "videos": null,
+      "maj": null
+    }
+  },
+  "lk_beatz": {
+    "youtube": {
+      "abonnes": null,
+      "vues": null,
+      "videos": null,
+      "maj": null
+    },
+    "facebook": {
+      "abonnes": null,
+      "maj": null
+    },
+    "tiktok": {
+      "abonnes": null,
+      "jaime": null,
+      "videos": null,
+      "maj": null
+    }
+  },
+  "artistes": {
+    "luckado": {
+      "youtube": {
+        "abonnes": null,
+        "vues": null,
+        "videos": null,
+        "maj": null
+      },
+      "facebook": {
+        "abonnes": null,
+        "maj": null
+      },
+      "tiktok": {
+        "abonnes": null,
+        "jaime": null,
+        "videos": null,
+        "maj": null
+      }
+    },
+    "darryl-brown": {
+      "youtube": {
+        "abonnes": null,
+        "vues": null,
+        "videos": null,
+        "maj": null
+      },
+      "facebook": {
+        "abonnes": null,
+        "maj": null
+      },
+      "tiktok": {
+        "abonnes": null,
+        "jaime": null,
+        "videos": null,
+        "maj": null
+      }
+    },
+    "mawa": {
+      "youtube": {
+        "abonnes": null,
+        "vues": null,
+        "videos": null,
+        "maj": null
+      },
+      "facebook": {
+        "abonnes": null,
+        "maj": null
+      },
+      "tiktok": {
+        "abonnes": null,
+        "jaime": null,
+        "videos": null,
+        "maj": null
+      }
+    },
+    "yogo-sante": {
+      "youtube": {
+        "abonnes": null,
+        "vues": null,
+        "videos": null,
+        "maj": null
+      },
+      "facebook": {
+        "abonnes": null,
+        "maj": null
+      },
+      "tiktok": {
+        "abonnes": null,
+        "jaime": null,
+        "videos": null,
+        "maj": null
+      }
+    },
+    "plaza": {
+      "youtube": {
+        "abonnes": null,
+        "vues": null,
+        "videos": null,
+        "maj": null
+      },
+      "facebook": {
+        "abonnes": null,
+        "maj": null
+      },
+      "tiktok": {
+        "abonnes": null,
+        "jaime": null,
+        "videos": null,
+        "maj": null
+      }
+    },
+    "general-corbeau": {
+      "youtube": {
+        "abonnes": null,
+        "vues": null,
+        "videos": null,
+        "maj": null
+      },
+      "facebook": {
+        "abonnes": null,
+        "maj": null
+      },
+      "tiktok": {
+        "abonnes": null,
+        "jaime": null,
+        "videos": null,
+        "maj": null
+      }
+    },
+    "petit-pape-sia": {
+      "youtube": {
+        "abonnes": null,
+        "vues": null,
+        "videos": null,
+        "maj": null
+      },
+      "facebook": {
+        "abonnes": null,
+        "maj": null
+      },
+      "tiktok": {
+        "abonnes": null,
+        "jaime": null,
+        "videos": null,
+        "maj": null
+      }
+    }
+  }
+}

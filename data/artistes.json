@@ -1,0 +1,353 @@
+[
+  {
+    "id": "luckado",
+    "nom": "Luckado",
+    "photo": "assets/artistes/luckado.jpg",
+    "bio": "Luckado est un artiste gabonais et le fondateur de LK Production. Entre rap et sonorités locales, il partage une musique authentique, inspirée de son quotidien et de son parcours. Il porte aussi la vision du label : faire briller les talents du Gabon.",
+    "youtube": "https://www.youtube.com/channel/UCegjmZncv_q_n-RHL_4tg_Q",
+    "tiktok": "https://www.tiktok.com/@luckado_",
+    "instagram": "",
+    "facebook": "https://www.facebook.com/Luckado241",
+    "spotify": "",
+    "sorties": [
+      {
+        "titre": "OKULU feat MFK Bling (Visualizer)",
+        "youtube": "https://www.youtube.com/watch?v=hldqSZln9b0",
+        "date": "2025-08-23",
+        "vues": 2492,
+        "projet": "ENGAGER"
+      },
+      {
+        "titre": "BOUCAN feat KMB x David Le Roi Winner",
+        "youtube": "https://www.youtube.com/watch?v=CgNfnZKWs8E",
+        "date": "2025-07-07",
+        "vues": 1489,
+        "projet": "ENGAGER"
+      },
+      {
+        "titre": "AJAX (Visualizer)",
+        "youtube": "https://www.youtube.com/watch?v=T1TvEVVmW58",
+        "date": "2025-07-07",
+        "vues": 266,
+        "projet": "ENGAGER"
+      },
+      {
+        "titre": "COCOBIANCO feat David Le Roi Winner (Visualizer)",
+        "youtube": "https://www.youtube.com/watch?v=L9FeVhDOQoA",
+        "date": "2025-07-07",
+        "vues": 518,
+        "projet": "ENGAGER"
+      },
+      {
+        "titre": "TINI X2 feat Petit Pape Sia x Karlito (Visualizer)",
+        "youtube": "https://www.youtube.com/watch?v=pg3BNTmns_Y",
+        "date": "2025-07-07",
+        "vues": 391,
+        "projet": "ENGAGER"
+      },
+      {
+        "titre": "Le Work feat Mawaboy (Visualizer)",
+        "youtube": "https://www.youtube.com/watch?v=vQpsU023Bss",
+        "date": "2025-07-01",
+        "vues": 416,
+        "projet": "ENGAGER"
+      },
+      {
+        "titre": "Djai (Lyrics)",
+        "youtube": "https://www.youtube.com/watch?v=QFZfV43n3Sk",
+        "date": "2025-06-09",
+        "vues": 528,
+        "projet": "ENGAGER"
+      },
+      {
+        "titre": "Je veux voir (Vidéo officielle)",
+        "youtube": "https://www.youtube.com/watch?v=W9XwuODmwwk",
+        "date": "2025-05-09",
+        "vues": 1762,
+        "projet": "ENGAGER"
+      },
+      {
+        "titre": "Medeline (Freestyle)",
+        "youtube": "https://www.youtube.com/watch?v=AKsaGWYLRqY",
+        "date": "2025-01-15",
+        "vues": 422
+      },
+      {
+        "titre": "Pardonne moi",
+        "youtube": "https://www.youtube.com/watch?v=3Lwd-QjI3f8",
+        "date": "2024-11-16",
+        "vues": 1056
+      },
+      {
+        "titre": "Décharge Ça (Visualizer officiel)",
+        "youtube": "https://www.youtube.com/watch?v=R1hNSxj6neE",
+        "date": "2024-06-20",
+        "vues": 1750
+      },
+      {
+        "titre": "Mawa, avec Karlito (Visualizer)",
+        "youtube": "https://www.youtube.com/watch?v=tZVeUV0O-vQ",
+        "date": "2024-04-29",
+        "vues": 2116
+      },
+      {
+        "titre": "Faux wés feat Angèle (Officiel)",
+        "youtube": "https://www.youtube.com/watch?v=NG0KFLLsSAU",
+        "date": "2023-09-30",
+        "vues": 1850
+      },
+      {
+        "titre": "Finesse remix, avec Karlito (Clip officiel)",
+        "youtube": "https://www.youtube.com/watch?v=6PjzG7rziRs",
+        "date": "2022-11-01",
+        "vues": 4595
+      },
+      {
+        "titre": "Finesse remix, avec Karlito (Audio + Lyrics)",
+        "youtube": "https://www.youtube.com/watch?v=a3ELBECtVSw",
+        "date": "2022-06-08",
+        "vues": 20355
+      }
+    ],
+    "projets": [
+      {
+        "titre": "ENGAGER",
+        "type": "Projet",
+        "annee": "2025",
+        "titres": 8,
+        "lien": "https://www.youtube.com/playlist?list=PL5Nvc5HR_BELie6BoenrCRuz-oT3Pi10v"
+      }
+    ]
+  },
+  {
+    "id": "darryl-brown",
+    "nom": "Darryl Brown",
+    "photo": "assets/artistes/darryl-brown.jpg",
+    "bio": "Darryl Brown, alias Djonki, est un artiste du label LK Production. Depuis « Les Bébés Mignons », il trace sa route avec un style rap libre et plein d'énergie. On le retrouve sur « Mode Djonki », « 2K26 », « Red Flag » et « Calm Down (Live Version) », tous sortis sur la chaîne LK Production.",
+    "youtube": "https://www.youtube.com/channel/UC4YcBNhxIIl_k3CVgv2qgpA",
+    "tiktok": "https://www.tiktok.com/@djonkidb",
+    "instagram": "",
+    "facebook": "",
+    "spotify": ""
+  },
+  {
+    "id": "mawa",
+    "nom": "Mawa",
+    "photo": "assets/artistes/mawa.jpg",
+    "bio": "Mawa est un artiste du label LK Production. Révélé avec « Kinguélé » et « Djoumpana », il a confirmé avec « Secoue », « Les Ogoulas du mapane » avec Bakoboy et « Ndolo ça » avec Kaolo. Son dernier titre, « FPM », est sorti en 2026.",
+    "youtube": "https://www.youtube.com/@Mawa-ww3jz",
+    "tiktok": "https://www.tiktok.com/@mawaoff",
+    "instagram": "",
+    "facebook": "",
+    "spotify": "",
+    "sorties": [
+      {
+        "titre": "FPM (Vidéo officielle)",
+        "youtube": "https://www.youtube.com/watch?v=Vlu3ZcD8r1Y",
+        "date": "2026-07-01",
+        "vues": 2389
+      },
+      {
+        "titre": "Les Ogoulas du mapane feat Bakoboy (Lyrics)",
+        "youtube": "https://www.youtube.com/watch?v=ucR9XJl0RyQ",
+        "date": "2025-06-10",
+        "vues": 9473
+      },
+      {
+        "titre": "Secoue (Vidéo officielle)",
+        "youtube": "https://www.youtube.com/watch?v=d0DX3nN8L5o",
+        "date": "2025-02-14",
+        "vues": 4172
+      },
+      {
+        "titre": "Djoumpana",
+        "youtube": "https://www.youtube.com/watch?v=9t3bCIXOdSw",
+        "date": "2023-12-09",
+        "vues": 2908
+      },
+      {
+        "titre": "Kinguélé",
+        "youtube": "https://www.youtube.com/watch?v=Fb0htReuuDo",
+        "date": "2023-07-28",
+        "vues": 3063
+      }
+    ]
+  },
+  {
+    "id": "yogo-sante",
+    "nom": "Yogo Santé",
+    "photo": "assets/artistes/yogo-sante.jpg",
+    "bio": "Yogo Santé est un artiste du label LK Production. Il a explosé avec « Locko », qui dépasse les 440 000 vues sur YouTube. Il enchaîne les titres qui parlent à la rue gabonaise : « AGUETTE ! », « King of PK », « Ndoss Life » ou encore « DJONZER » avec Prophète Stéphanas. Il est aussi à l'aise sur scène que sur ses sons.",
+    "youtube": "https://www.youtube.com/channel/UCyWiWI2N18z2FbHnMPfZHbw",
+    "tiktok": "https://www.tiktok.com/@yogosante241",
+    "instagram": "",
+    "facebook": "https://www.facebook.com/profile.php?id=61555843335004",
+    "spotify": "",
+    "sorties": [
+      {
+        "titre": "DJONZER feat Prophète Stéphanas (Street video)",
+        "youtube": "https://www.youtube.com/watch?v=dKajn8aYxCg",
+        "date": "2026-09-18",
+        "vues": 2311
+      },
+      {
+        "titre": "Ndoss Life (Street video)",
+        "youtube": "https://www.youtube.com/watch?v=6bn8dIJudL8",
+        "date": "2025-12-27",
+        "vues": 10034
+      },
+      {
+        "titre": "Ndoss Life (Visualizer)",
+        "youtube": "https://www.youtube.com/watch?v=exKeK_NKGwc",
+        "date": "2025-11-10",
+        "vues": 4909
+      },
+      {
+        "titre": "En Bang Bang (Visualizer)",
+        "youtube": "https://www.youtube.com/watch?v=p4IGQ-XA0jI",
+        "date": "2025-08-15",
+        "vues": 12749
+      },
+      {
+        "titre": "King of PK feat Mario (Visualizer)",
+        "youtube": "https://www.youtube.com/watch?v=NLraB3A-9C4",
+        "date": "2025-05-09",
+        "vues": 20902
+      },
+      {
+        "titre": "Champion du mapane (Visualiseur)",
+        "youtube": "https://www.youtube.com/watch?v=FYGUqF-yJMk",
+        "date": "2025-03-22",
+        "vues": 32111
+      },
+      {
+        "titre": "Locko (Vidéo officielle)",
+        "youtube": "https://www.youtube.com/watch?v=LBkhZiZzpM8",
+        "date": "2025-01-02",
+        "vues": 441905
+      },
+      {
+        "titre": "AGUETTE ! (Clip officiel)",
+        "youtube": "https://www.youtube.com/watch?v=pIv6t3uDXoo",
+        "date": "2024-10-12",
+        "vues": 23396
+      },
+      {
+        "titre": "Celebrity (Visualizer)",
+        "youtube": "https://www.youtube.com/watch?v=QayfpnPgfx8",
+        "date": "2024-08-02",
+        "vues": 7178
+      },
+      {
+        "titre": "7.0 (Clip officiel)",
+        "youtube": "https://www.youtube.com/watch?v=ZWq-OZS3IgA",
+        "date": "2024-05-17",
+        "vues": 15704
+      },
+      {
+        "titre": "Mon Ndolo (Visualizer)",
+        "youtube": "https://www.youtube.com/watch?v=toju7XNy7Dw",
+        "date": "2024-03-30",
+        "vues": 10000
+      }
+    ]
+  },
+  {
+    "id": "plaza",
+    "nom": "Plaza",
+    "photo": "assets/artistes/plaza.jpg",
+    "bio": "Plaza est un artiste du label LK Production. Après « Je sens que oh », il s'est affirmé avec « Faya » et « Comment là-bas ». Sur la chaîne LK Production, on le retrouve sur « Gentleman », « Champion du mapane » et « Les Bébés Mignons ».",
+    "youtube": "https://www.youtube.com/@Plaza_officiel",
+    "tiktok": "https://www.tiktok.com/@plaza_officiel",
+    "instagram": "",
+    "facebook": "",
+    "spotify": "",
+    "sorties": [
+      {
+        "titre": "Comment là-bas",
+        "youtube": "https://www.youtube.com/watch?v=fN1U6hozm7Q",
+        "date": "2025-03-16",
+        "vues": 332
+      },
+      {
+        "titre": "Faya (Visuel)",
+        "youtube": "https://www.youtube.com/watch?v=yisjZiMQ0nU",
+        "date": "2025-01-11",
+        "vues": 1269
+      },
+      {
+        "titre": "Je sens que oh",
+        "youtube": "https://www.youtube.com/watch?v=p2JdY70kxXQ",
+        "date": "2023-09-14",
+        "vues": 190
+      }
+    ]
+  },
+  {
+    "id": "general-corbeau",
+    "nom": "Général Corbeau",
+    "photo": "assets/artistes/general-corbeau.jpg",
+    "bio": "Général Corbeau est un artiste du label LK Production. Il s'est fait connaître avec « Maman reviens », un titre sincère et touchant sorti en 2026. De nouveaux sons arrivent bientôt.",
+    "youtube": "https://www.youtube.com/channel/UCku78ht4juLlj_SKsb0k67A",
+    "tiktok": "https://www.tiktok.com/@gnral.corbeau",
+    "instagram": "",
+    "facebook": "",
+    "spotify": ""
+  },
+  {
+    "id": "petit-pape-sia",
+    "nom": "Petit Pape Sia",
+    "photo": "assets/artistes/petit-pape-sia.jpg",
+    "bio": "Petit Pape Sia est un artiste indépendant qui travaille en étroite collaboration avec LK Production. Révélé par la session « Vitamine » en 2H Chrono avec LK Beatz, il a enchaîné avec « Vitamine Ndoss », puis « Vempeta », et son dernier single « Poh Poh », sorti fin 2026 sur toutes les plateformes. On l'entend aussi sur « TINI X2 » de Luckado avec Karlito.",
+    "youtube": "https://www.youtube.com/@Lepetitpapesia-w4o",
+    "tiktok": "https://www.tiktok.com/@petitpapsia",
+    "instagram": "",
+    "facebook": "",
+    "spotify": "",
+    "sorties": [
+      {
+        "titre": "Poh Poh (single, plateformes)",
+        "youtube": "https://www.youtube.com/watch?v=5eBbjFbW4_U",
+        "date": "2026-11-30",
+        "vues": 58
+      },
+      {
+        "titre": "VAMPETA (Freestyle street)",
+        "youtube": "https://www.youtube.com/watch?v=3u6sSHzPylU",
+        "date": "2026-10-16",
+        "vues": 1418
+      },
+      {
+        "titre": "Vempeta (single, plateformes)",
+        "youtube": "https://www.youtube.com/watch?v=pZRYkBlngcQ",
+        "date": "2026-10-04",
+        "vues": 37
+      },
+      {
+        "titre": "Vitamine Ndoss feat LK Beatz",
+        "youtube": "https://www.youtube.com/watch?v=Z02iL-SDX2o",
+        "date": "2026-07-18",
+        "vues": 1759
+      },
+      {
+        "titre": "Vitamine, avec LK Beatz (2H Chrono)",
+        "youtube": "https://www.youtube.com/watch?v=i7dFHGvrrYA",
+        "date": "2026-02-04",
+        "vues": 2550
+      },
+      {
+        "titre": "Ça c'est encore quoi (Audio officiel)",
+        "youtube": "https://www.youtube.com/watch?v=GEQ-EYnF73U",
+        "date": "2025-10-04",
+        "vues": 543
+      },
+      {
+        "titre": "La vie du bandit",
+        "youtube": "https://www.youtube.com/watch?v=f2l6biajY6Y",
+        "date": "2024-10-25",
+        "vues": 862
+      }
+    ],
+    "statut": "Collaboration"
+  }
+]
