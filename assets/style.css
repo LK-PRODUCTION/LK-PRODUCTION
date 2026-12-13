@@ -317,3 +317,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .etoiles button.on .icone{fill:currentColor}
 #pied-avis{display:inline-flex;align-items:center;gap:.4rem}
 #pied-avis .icone{width:1rem;height:1rem}
+
+.affiches{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1rem}
+.affiches a{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--bord);box-shadow:0 6px 18px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s}
+.affiches a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(209,42,53,.15)}
+.affiches img{display:block;width:100%;height:auto}
