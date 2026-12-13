@@ -92,12 +92,20 @@ def depuis_sheet(sheet_id, d):
                    "prix": nombre(r.get("prix_licence")) or 30000, "prix_exclusif": nombre(r.get("prix_exclusif")) or 80000,
                    "extrait": r.get("lien_youtube", ""), "disponible": (r.get("disponible") or "oui").lower()}
                   for r in t["Beats"] if r.get("nom")]
+    d["anciennes_productions"] = d["productions"]
     d["productions"] = [{"titre": r["titre"], "artiste": r.get("artiste", ""),
                          "artistes": [i.strip() for i in r.get("ids_artistes", "").split(",") if i.strip()],
                          "etiquette": r.get("etiquette", ""), "date": r.get("date", ""), "youtube": r.get("lien_youtube", ""),
                          "spotify": "", "pochette": "",
                          "vues": nombre(r.get("vues")) or vues.get(vid(r.get("lien_youtube")))}
                         for r in t["Productions"] if r.get("titre")]
+    # garde ce qui n'est pas (encore) dans le Sheet et les champs en plus (prestation…)
+    anciennes = {vid(x.get("youtube")): x for x in d["anciennes_productions"]}
+    for x in d["productions"]:
+        for k, v in anciennes.get(vid(x["youtube"]), {}).items():
+            x.setdefault(k, v)
+    deja = {vid(x["youtube"]) for x in d["productions"]}
+    d["productions"] += [x for k, x in anciennes.items() if k and k not in deja]
     d["concepts"] = [{"categorie": r.get("categorie", ""), "titre": r["titre"], "artiste": r.get("artiste", ""),
                       "youtube": r.get("lien_youtube", "")} for r in t["Concepts"] if r.get("titre")]
     anciens = {a["id"]: a for a in d["artistes"]}

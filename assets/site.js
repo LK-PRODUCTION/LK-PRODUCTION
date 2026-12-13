@@ -165,7 +165,7 @@ function carteProduction(p) {
   const liens = [p.youtube && `<a class="btn petit" href="${esc(p.youtube)}" target="_blank" rel="noopener">YouTube</a>`,
                  p.spotify && `<a class="btn petit contour" href="${esc(p.spotify)}" target="_blank" rel="noopener">Spotify</a>`].filter(Boolean).join("");
   const visuel = (idYouTube(p.youtube) || embedSpotify(p.spotify)) ? lecteur(p) : (p.pochette ? `<img class="pochette" src="${esc(p.pochette)}" alt="Pochette ${esc(p.titre)}">` : lecteur(p));
-  return `<article class="carte">${visuel}${p.etiquette ? `<div><span class="etiquette">${esc(p.etiquette)}</span></div>` : ""}<h3>${esc(p.titre)}</h3><div class="meta">${esc(p.artiste)} · ${dateFr(p.date)}</div>${engagement(p)}<div class="bas">${liens}</div></article>`;
+  return `<article class="carte">${visuel}${p.etiquette ? `<div><span class="etiquette">${esc(p.etiquette)}</span></div>` : ""}<h3>${esc(p.titre)}</h3><div class="meta">${esc(p.artiste)} · ${dateFr(p.date)}</div>${p.prestation ? `<div class="meta">Par LK Beatz : ${esc(p.prestation)}</div>` : ""}${engagement(p)}<div class="bas">${liens}</div></article>`;
 }
 function carteBeat(b) {
   const dispo = String(b.disponible || "oui").toLowerCase() !== "non";
