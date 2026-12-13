@@ -38,7 +38,7 @@ function embedSpotify(url) {
 function lecteur(item, lien) {
   const yt = idYouTube(lien ?? item.youtube);
   if (yt && (item.prix !== undefined || item.categorie)) return `<button type="button" class="yt-facade" data-yt="${yt}" aria-label="Écouter ${esc(item.nom || item.titre)}"><img loading="lazy" src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" onerror="this.remove()"><span class="play"></span></button>`;
-  if (yt) return `<iframe class="media" loading="lazy" src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(item.titre || item.nom)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  if (yt) return `<iframe class="media" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(item.titre || item.nom)}" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
   const sp = embedSpotify(lien ?? item.spotify);
   if (sp) return `<iframe style="border-radius:12px;border:0;width:100%" height="152" loading="lazy" src="${sp}" allow="encrypted-media"></iframe>`;
   if (lien && /\.(mp3|wav|ogg|m4a)(\?|$)/i.test(lien)) return `<audio controls preload="none" src="${esc(lien)}"></audio>`;
@@ -424,7 +424,7 @@ const RENDUS = {
 
 document.addEventListener("click", (e) => {
   const f = e.target.closest(".yt-facade");
-  if (f) f.outerHTML = `<iframe class="media" src="https://www.youtube-nocookie.com/embed/${f.dataset.yt}?autoplay=1" title="Extrait" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  if (f) f.outerHTML = `<iframe class="media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${f.dataset.yt}?autoplay=1" title="Extrait" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
 });
 
 /* Fait apparaître doucement les blocs quand on fait défiler la page */
