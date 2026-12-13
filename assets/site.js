@@ -137,8 +137,15 @@ function voletWhatsApp() {
   });
   majLien();
 }
-function liensReseaux(obj) {
-  return Object.entries(obj || {}).filter(([, u]) => u).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("");
+function liensReseaux(obj, chiffres) {
+  const abonnes = (n) => { const c = chiffres?.[n.toLowerCase()]?.abonnes; return c ? `<span class="abonnes">${compact(c)} abonnés</span>` : ""; };
+  return Object.entries(obj || {}).filter(([, u]) => u).map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}${abonnes(n)}</a>`).join("");
+}
+/* 1250 → « 1,2 k », 2 300 000 → « 2,3 M » */
+function compact(n) {
+  n = Number(n);
+  const f = (x, u) => (x >= 10 ? Math.round(x) : Math.round(x * 10) / 10).toString().replace(".", ",") + " " + u;
+  return n >= 1e6 ? f(n / 1e6, "M") : n >= 1e4 ? f(n / 1e3, "k") : n.toLocaleString("fr-FR");
 }
 
 /* ---------- Rendus réutilisables ---------- */
@@ -339,7 +346,7 @@ const RENDUS = {
   },
 
   async artistes() {
-    const [artistes = [], prods = []] = await Promise.all([charger("artistes"), charger("productions")]);
+    const [artistes = [], prods = [], stats = {}] = await Promise.all([charger("artistes"), charger("productions"), charger("stats")]);
     document.getElementById("liste").innerHTML = artistes.map((a) => {
       const label = prods.filter((p) => (p.artistes || []).includes(a.id) || String(p.artiste).toLowerCase() === String(a.nom).toLowerCase());
       const vus = new Set(label.map((p) => p.youtube));
@@ -347,7 +354,7 @@ const RENDUS = {
       const lienSortie = (p) => `<li><a href="${esc(p.youtube || p.spotify || "productions.html")}" target="_blank" rel="noopener">${esc(p.titre)}</a> <span class="meta">· ${dateFr(p.date)}${p.projet ? ` · projet ${esc(p.projet)}` : ""}</span></li>`;
       const liens = { YouTube: a.youtube, TikTok: a.tiktok, Instagram: a.instagram, Facebook: a.facebook, Spotify: a.spotify };
       return `<article class="carte">${a.photo ? `<img class="artiste-photo" src="${esc(a.photo)}" alt="${esc(a.nom)}">` : `<div class="vide" style="aspect-ratio:1">Photo à venir</div>`}
-        <h3>${esc(a.nom)}</h3>${a.statut ? `<span class="etiquette" style="align-self:flex-start">${esc(a.statut)}</span>` : ""}<p style="margin:0">${esc(a.bio)}</p><div class="reseaux">${liensReseaux(liens)}</div>
+        <h3>${esc(a.nom)}</h3>${a.statut ? `<span class="etiquette" style="align-self:flex-start">${esc(a.statut)}</span>` : ""}<p style="margin:0">${esc(a.bio)}</p><div class="reseaux">${liensReseaux(liens, (stats.artistes || {})[a.id])}</div>
         ${(a.projets || []).map((pr) => `<a class="projet" href="${esc(pr.lien)}" target="_blank" rel="noopener"><span class="projet-type">${esc(pr.type || "Projet")} · ${esc(pr.annee || "")}</span><strong>${esc(pr.titre)}</strong><span class="meta">${esc(pr.titres)} titres · Écouter le projet →</span></a>`).join("")}
         ${sorties.length ? `<div><strong>Ses sorties (${sorties.length})</strong><ul class="sorties">${sorties.slice(0, 5).map(lienSortie).join("")}</ul>${sorties.length > 5 ? `<details class="plus-sorties"><summary>Voir toutes ses sorties</summary><ul class="sorties">${sorties.slice(5).map(lienSortie).join("")}</ul></details>` : ""}</div>` : ""}
         <a class="voir" href="statistiques.html#a-${esc(a.id)}">Voir ses chiffres →</a></article>`;
