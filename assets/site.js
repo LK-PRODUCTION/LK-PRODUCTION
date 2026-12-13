@@ -84,7 +84,6 @@ function entete() {
     <footer class="pied"><div class="conteneur">
       <div><strong>LK Production</strong> · LK Beatz · Label · Studio<br>WhatsApp +241 62 91 08 76 · <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><br>© ${new Date().getFullYear()} LK Production</div>
       <div class="reseaux">${liensReseaux(SITE.reseaux.lk_production)}</div>
-      <div class="compteur" id="compteur-visites">Compteur de visites : actif après la mise en ligne</div>
     </div></footer>`);
   voletWhatsApp();
   mesures();
@@ -92,22 +91,20 @@ function entete() {
 /* Statistiques de visite (GoatCounter, gratuit, sans cookies) :
    compte les pages vues, affiche le total en bas de page et compte les clics WhatsApp. */
 function mesures() {
-  const code = SITE.goatcounter;
-  if (!code) return;
+  const id = SITE.google_analytics; // ex. G-ABC123XYZ
+  if (!/^G-\w+$/.test(id || "")) return;
   const s = document.createElement("script");
-  s.async = true; s.src = "https://gc.zgo.at/count.js";
-  s.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+  s.async = true; s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
   document.head.appendChild(s);
-  fetch(`https://${code}.goatcounter.com/counter/TOTAL.json`).then((r) => r.json()).then((d) => {
-    const el = document.getElementById("compteur-visites");
-    if (el && d && d.count) el.textContent = `${d.count} visites sur le site`;
-  }).catch(() => { const el = document.getElementById("compteur-visites"); if (el) el.remove(); });
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", id);
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="https://wa.me"]');
-    if (!a || !window.goatcounter || !window.goatcounter.count) return;
-    const page = document.body.dataset.page || "page";
-    const quoi = a.id === "envoyer" ? "devis" : a.id === "wa-envoyer" ? "volet" : /Licence|Exclusif/.test(a.textContent) ? "beat" : "lien";
-    window.goatcounter.count({ path: `whatsapp-${page}-${quoi}`, title: a.textContent.trim().slice(0, 120), event: true });
+    if (!a) return;
+    const quoi = a.id === "envoyer" ? "devis" : a.id === "wa-envoyer" ? "contact" : /Licence|Exclusif/.test(a.textContent) ? "beat" : "lien";
+    gtag("event", "clic_whatsapp", { page: document.body.dataset.page || "page", type: quoi, texte: a.textContent.trim().slice(0, 100) });
   });
 }
 function voletWhatsApp() {
