@@ -305,3 +305,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .engagement span{display:inline-flex;align-items:center;gap:.3rem}
 .engagement .icone{width:1rem;height:1rem;color:var(--orange)}
 .sorties .engagement{margin:.15rem 0 .35rem;font-size:.8rem}
+
+.avis-type{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.avis-type label{display:inline-flex;align-items:center;gap:.35rem;margin:0;padding:.4rem .8rem;border:1px solid var(--bord);border-radius:999px;font-weight:500;cursor:pointer}
+.avis-type input{width:auto;margin:0;accent-color:var(--orange)}
+.avis-type label:has(input:checked){border-color:var(--orange);background:#fff3e8;color:var(--orange-fonce)}
+.etoiles{display:flex;gap:.3rem;margin-bottom:.8rem}
+.etoiles button{background:none;border:0;padding:.15rem;cursor:pointer;color:#c9c9c9}
+.etoiles button .icone{width:2rem;height:2rem}
+.etoiles button.on{color:var(--orange)}
+.etoiles button.on .icone{fill:currentColor}
+#pied-avis{display:inline-flex;align-items:center;gap:.4rem}
+#pied-avis .icone{width:1rem;height:1rem}

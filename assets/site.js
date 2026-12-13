@@ -66,6 +66,7 @@ function entete() {
         <h3 id="volet-titre">Comment pouvons-nous t'aider&nbsp;?</h3>
         <button type="button" class="volet-choix" data-aller="devis"><span class="ico">${ICONES.devis}</span><span><strong>Faire un devis</strong><small>Choisis tes services, le total se calcule, puis envoie-le sur WhatsApp</small></span></button>
         <button type="button" class="volet-choix" data-aller="contact"><span class="ico">${ICONES.bulle}</span><span><strong>Poser une question / Contacter</strong><small>Écris-nous directement sur WhatsApp</small></span></button>
+        <button type="button" class="volet-choix" data-aller="avis"><span class="ico">${ICONES.etoile}</span><span><strong>Donner mon avis</strong><small>Une note, une idée d'amélioration ou une erreur à signaler sur le site</small></span></button>
       </div>
       <div class="volet-etape" data-etape="devis" hidden>
         <button type="button" class="volet-retour" data-aller="choix">← Retour</button>
@@ -79,11 +80,23 @@ function entete() {
         <label>Ton message <span class="meta">(facultatif)</span><textarea id="wa-msg" rows="3" placeholder="Ex. : Je voudrais réserver une session studio"></textarea></label>
         <a class="btn" id="wa-envoyer" target="_blank" rel="noopener">${ICONE_WA} Contacter sur WhatsApp</a>
       </div>
+      <div class="volet-etape" data-etape="avis" hidden>
+        <button type="button" class="volet-retour" data-aller="choix">← Retour</button>
+        <h3>Ton avis compte</h3>
+        <div class="avis-type" role="radiogroup" aria-label="Type de message">
+          ${["Avis", "Suggestion", "Erreur à signaler"].map((t, i) => `<label><input type="radio" name="avis-type" value="${t}" ${i ? "" : "checked"}>${t}</label>`).join("")}
+        </div>
+        <div class="etoiles" role="radiogroup" aria-label="Ta note">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-note="${n}" aria-label="${n} sur 5">${ICONES.etoile}</button>`).join("")}</div>
+        <label>Ton message<textarea id="avis-msg" rows="3" placeholder="Ex. : J'aimerais pouvoir écouter les beats en entier"></textarea></label>
+        <label>Ton prénom <span class="meta">(facultatif)</span><input id="avis-nom" type="text" autocomplete="given-name"></label>
+        <a class="btn" id="avis-envoyer" target="_blank" rel="noopener">${ICONE_WA} Envoyer mon avis</a>
+      </div>
     </div>
     <button type="button" class="wa-flottant" aria-label="Contacter sur WhatsApp" aria-haspopup="dialog" aria-controls="volet" aria-expanded="false"><span class="wa-rond">${ICONE_WA}</span><span class="wa-texte"><small>Une question ? Un devis ?</small>Contacter sur WhatsApp</span></button>
     <footer class="pied"><div class="conteneur">
       <div><strong>LK PRODUCTION</strong> · LK Beatz · Label · Studio<br>WhatsApp +241 62 91 08 76 · <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><br>© ${new Date().getFullYear()} LK PRODUCTION</div>
       <div class="reseaux">${liensReseaux(SITE.reseaux.lk_production)}</div>
+      <button type="button" class="btn petit contour" id="pied-avis">${ICONES.etoile} Donner mon avis</button>
     </div></footer>`);
   voletWhatsApp();
   mesures();
@@ -103,7 +116,7 @@ function mesures() {
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="https://wa.me"]');
     if (!a) return;
-    const quoi = a.id === "envoyer" ? "devis" : a.id === "wa-envoyer" ? "contact" : /Licence|Exclusif/.test(a.textContent) ? "beat" : "lien";
+    const quoi = a.id === "envoyer" ? "devis" : a.id === "wa-envoyer" ? "contact" : a.id === "avis-envoyer" ? "avis" : /Licence|Exclusif/.test(a.textContent) ? "beat" : "lien";
     gtag("event", "clic_whatsapp", { page: document.body.dataset.page || "page", type: quoi, texte: a.textContent.trim().slice(0, 100) });
   });
 }
@@ -116,6 +129,16 @@ function voletWhatsApp() {
     const nom = document.getElementById("wa-nom").value.trim(), msg = document.getElementById("wa-msg").value.trim();
     document.getElementById("wa-envoyer").href = lienWA(`Bonjour LK PRODUCTION${nom ? `, je suis ${nom}` : ""}. Je vous contacte depuis votre site.${msg ? "\n" + msg : ""}`);
   };
+  let note = 0;
+  const majAvis = () => {
+    const type = volet.querySelector('input[name="avis-type"]:checked').value, msg = document.getElementById("avis-msg").value.trim(), nom = document.getElementById("avis-nom").value.trim();
+    volet.querySelectorAll(".etoiles button").forEach((b) => b.classList.toggle("on", +b.dataset.note <= note));
+    document.getElementById("avis-envoyer").href = lienWA(`Bonjour LK PRODUCTION${nom ? `, je suis ${nom}` : ""}. ${type === "Avis" ? "Voici mon avis sur votre site" : type === "Suggestion" ? "J'ai une suggestion pour votre site" : "Je signale une erreur sur votre site"} :${note ? `\nNote : ${note}/5` : ""}${msg ? "\n" + msg : ""}\n(page : ${document.title})`);
+  };
+  volet.querySelector(".etoiles").addEventListener("click", (e) => { const b = e.target.closest("[data-note]"); if (b) { note = +b.dataset.note; majAvis(); } });
+  volet.addEventListener("input", majAvis);
+  document.getElementById("avis-envoyer").addEventListener("click", () => setTimeout(fermer, 300));
+  document.getElementById("pied-avis").addEventListener("click", () => { ouvrir(); etape("avis"); majAvis(); document.getElementById("avis-msg").focus(); });
   bouton.addEventListener("click", () => { const o = volet.hidden; o ? ouvrir() : fermer(); bouton.setAttribute("aria-expanded", o); });
   fond.addEventListener("click", fermer);
   volet.querySelector(".volet-fermer").addEventListener("click", fermer);
@@ -133,7 +156,7 @@ function voletWhatsApp() {
         document.getElementById("volet-cats").innerHTML = cats.map((c) => `<a href="services.html#devis-${slug(c)}"><span class="ico">${ICONES_CAT[c] || ICONES.note}</span>${esc(c)}</a>`).join("") +
           `<a class="complet" href="services.html#devis-complet"><span class="ico">${ICONES.couches}</span>Devis complet ou plusieurs services</a>`;
       });
-    } else { etape(cible); if (cible === "contact") { majLien(); document.getElementById("wa-nom").focus(); } }
+    } else { etape(cible); if (cible === "contact") { majLien(); document.getElementById("wa-nom").focus(); } if (cible === "avis") { majAvis(); document.getElementById("avis-msg").focus(); } }
   });
   majLien();
 }
