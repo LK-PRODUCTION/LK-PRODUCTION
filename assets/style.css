@@ -300,3 +300,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .projet .projet-type{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;opacity:.9}
 .projet .meta{color:#fff;opacity:.9}
 .compteur{flex-basis:100%;font-size:.85rem;opacity:.75;margin-top:.4rem}
+
+.engagement{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.85rem;color:var(--texte-doux,#666);font-variant-numeric:tabular-nums}
+.engagement span{display:inline-flex;align-items:center;gap:.3rem}
+.engagement .icone{width:1rem;height:1rem;color:var(--orange)}
+.sorties .engagement{margin:.15rem 0 .35rem;font-size:.8rem}

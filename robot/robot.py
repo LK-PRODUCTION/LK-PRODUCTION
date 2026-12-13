@@ -83,9 +83,10 @@ def depuis_sheet(sheet_id, d):
     except Exception as e:  # noqa: BLE001
         log(f"⚠ Google Sheet ignoré ({e})")
         return None
-    vues = {vid(x.get("youtube") or x.get("extrait")): x.get("vues") for x in
+    eng = {vid(x.get("youtube") or x.get("extrait")): {k: x[k] for k in ("vues", "likes", "commentaires") if x.get(k) is not None} for x in
             d["productions"] + d["beats"] + d["concepts"] + [s for a in d["artistes"] for s in a.get("sorties", [])]}
-    vues.pop(None, None)
+    eng.pop(None, None)
+    vues = {k: v.get("vues") for k, v in eng.items()}
 
     d["beats"] = [{"nom": r["nom"], "type": r.get("type", ""), "style": r.get("style", ""), "bpm": r.get("bpm", ""),
                    "prix": nombre(r.get("prix_licence")) or 30000, "prix_exclusif": nombre(r.get("prix_exclusif")) or 80000,
@@ -132,6 +133,9 @@ def depuis_sheet(sheet_id, d):
                       "unite": r.get("unite", ""), "a_partir_de": r.get("a_partir_de", ""),
                       "pourcentage": r.get("pourcentage", ""), "credit": r.get("credit") or credits.get(r["service"], ""), "note": r.get("note", "")}
                      for r in t["Services"] if r.get("service")]
+    for x in d["productions"] + d["concepts"] + d["beats"] + [x for a in d["artistes"] for x in a.get("sorties", [])]:
+        for k, v in eng.get(vid(x.get("youtube") or x.get("extrait")), {}).items():
+            x.setdefault(k, v) if x.get(k) is None else None
     log("✔ contenu relu depuis le Google Sheet")
     return t["Stats TikTok"]
 
@@ -174,6 +178,8 @@ def videos(ids):
         for it in yt("videos", part="snippet,statistics,contentDetails", id=",".join(ids[k:k + 50])).get("items", []):
             out[it["id"]] = {"titre": it["snippet"]["title"], "date": it["snippet"]["publishedAt"][:10],
                              "vues": nombre(it["statistics"].get("viewCount")),
+                             "likes": nombre(it["statistics"].get("likeCount")),
+                             "commentaires": nombre(it["statistics"].get("commentCount")),
                              "duree": duree_s(it["contentDetails"].get("duration"))}
     return out
 
@@ -272,14 +278,17 @@ def youtube(d, s, robot):
                 log(f"＋ sortie de {a['nom']} : {i['titre']}")
     log(f"✔ {ajouts} nouvelle(s) vidéo(s) ajoutée(s)")
 
-    # vues à jour de toutes les vidéos du site
-    tout = d["productions"] + d["concepts"] + [x for a in d["artistes"] for x in a.get("sorties", [])]
-    infos = videos([vid(x.get("youtube")) for x in tout])
+    # vues, J'aime et commentaires de toutes les vidéos du site (beats compris)
+    tout = d["productions"] + d["concepts"] + d["beats"] + [x for a in d["artistes"] for x in a.get("sorties", [])]
+    lien_de = lambda x: x.get("youtube") or x.get("extrait")
+    infos = videos([vid(lien_de(x)) for x in tout])
     for x in tout:
-        i = infos.get(vid(x.get("youtube")))
-        if i and i["vues"] is not None:
-            x["vues"] = i["vues"]
-    log(f"✔ vues mises à jour pour {len(infos)} vidéos")
+        i = infos.get(vid(lien_de(x)))
+        if i:
+            for k in ("vues", "likes", "commentaires"):
+                if i[k] is not None:
+                    x[k] = i[k]
+    log(f"✔ vues, J'aime et commentaires mis à jour pour {len(infos)} vidéos")
 
 
 # ---------------------------------------------------------------- 4. Facebook

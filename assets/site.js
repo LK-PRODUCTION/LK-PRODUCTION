@@ -148,12 +148,24 @@ function compact(n) {
   return n >= 1e6 ? f(n / 1e6, "M") : n >= 1e4 ? f(n / 1e3, "k") : n.toLocaleString("fr-FR");
 }
 
+/* Vues, J'aime et commentaires d'une vidéo (remplis chaque nuit par le robot) */
+function engagement(x) {
+  const ic = {
+    vues: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    likes: '<path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3zm0 0 4-7a2.5 2.5 0 0 1 3 2.6L13.5 10H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 21H7"/>',
+    commentaires: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  };
+  const noms = { vues: "vues", likes: "J'aime", commentaires: "commentaires" };
+  const l = Object.keys(ic).filter((k) => x && x[k] != null && x[k] !== "").map((k) => `<span title="${nombre(x[k])} ${noms[k]}">${svg(ic[k])}${compact(x[k])}</span>`);
+  return l.length ? `<span class="engagement">${l.join("")}</span>` : "";
+}
+
 /* ---------- Rendus réutilisables ---------- */
 function carteProduction(p) {
   const liens = [p.youtube && `<a class="btn petit" href="${esc(p.youtube)}" target="_blank" rel="noopener">YouTube</a>`,
                  p.spotify && `<a class="btn petit contour" href="${esc(p.spotify)}" target="_blank" rel="noopener">Spotify</a>`].filter(Boolean).join("");
   const visuel = (idYouTube(p.youtube) || embedSpotify(p.spotify)) ? lecteur(p) : (p.pochette ? `<img class="pochette" src="${esc(p.pochette)}" alt="Pochette ${esc(p.titre)}">` : lecteur(p));
-  return `<article class="carte">${visuel}${p.etiquette ? `<div><span class="etiquette">${esc(p.etiquette)}</span></div>` : ""}<h3>${esc(p.titre)}</h3><div class="meta">${esc(p.artiste)} · ${dateFr(p.date)}${p.vues ? ` · ${nombre(p.vues)} vues` : ""}</div><div class="bas">${liens}</div></article>`;
+  return `<article class="carte">${visuel}${p.etiquette ? `<div><span class="etiquette">${esc(p.etiquette)}</span></div>` : ""}<h3>${esc(p.titre)}</h3><div class="meta">${esc(p.artiste)} · ${dateFr(p.date)}</div>${engagement(p)}<div class="bas">${liens}</div></article>`;
 }
 function carteBeat(b) {
   const dispo = String(b.disponible || "oui").toLowerCase() !== "non";
@@ -165,7 +177,7 @@ function carteBeat(b) {
     : `<span class="vendu">Vendu</span>`;
   return `<article class="carte">${lecteur(b, b.extrait)}
     <div><span class="etiquette">${esc(b.style)}</span> ${b.bpm ? `<span class="meta">· ${esc(b.bpm)} BPM</span>` : ""}</div>
-    <h3>${esc(b.nom)}</h3>${b.type ? `<div class="meta">Type ${esc(b.type)}</div>` : ""}${b.producteur ? `<div class="meta">Prod by ${esc(b.producteur)}</div>` : ""}
+    <h3>${esc(b.nom)}</h3>${b.type ? `<div class="meta">Type ${esc(b.type)}</div>` : ""}${b.producteur ? `<div class="meta">Prod by ${esc(b.producteur)}</div>` : ""}${engagement(b)}
     <div class="bas">${boutons}</div></article>`;
 }
 const prixService = (x) => `${x.a_partir_de ? "À partir de " : ""}${fcfa(x.prix)}`;
@@ -253,7 +265,7 @@ const RENDUS = {
     const cats = Object.keys(g).sort((a, b) => (ordre.indexOf(a) + 99) % 99 - (ordre.indexOf(b) + 99) % 99);
     document.getElementById("onglets-concepts").innerHTML = cats.map((c) => `<a href="#${slug(c)}">${esc(c)} <span class="meta">(${g[c].length})</span></a>`).join("");
     document.getElementById("liste").innerHTML = cats.map((c) => `<section id="${slug(c)}" class="bloc-concept"><h2 class="cat">${esc(c)}</h2>
-      <div class="grille">${g[c].map((x) => `<article class="carte">${lecteur(x, x.youtube)}<h3>${esc(x.titre)}</h3><div class="meta">${esc(x.artiste)}</div>
+      <div class="grille">${g[c].map((x) => `<article class="carte">${lecteur(x, x.youtube)}<h3>${esc(x.titre)}</h3><div class="meta">${esc(x.artiste)}</div>${engagement(x)}
       <div class="bas"><a class="btn petit contour" href="${esc(x.youtube)}" target="_blank" rel="noopener">Voir sur YouTube</a></div></article>`).join("")}</div></section>`).join("");
   },
 
@@ -351,7 +363,7 @@ const RENDUS = {
       const label = prods.filter((p) => (p.artistes || []).includes(a.id) || String(p.artiste).toLowerCase() === String(a.nom).toLowerCase());
       const vus = new Set(label.map((p) => p.youtube));
       const sorties = trierParDate([...label, ...(a.sorties || []).filter((p) => !vus.has(p.youtube))]);
-      const lienSortie = (p) => `<li><a href="${esc(p.youtube || p.spotify || "productions.html")}" target="_blank" rel="noopener">${esc(p.titre)}</a> <span class="meta">· ${dateFr(p.date)}${p.projet ? ` · projet ${esc(p.projet)}` : ""}</span></li>`;
+      const lienSortie = (p) => `<li><a href="${esc(p.youtube || p.spotify || "productions.html")}" target="_blank" rel="noopener">${esc(p.titre)}</a> <span class="meta">· ${dateFr(p.date)}${p.projet ? ` · projet ${esc(p.projet)}` : ""}</span>${engagement(p)}</li>`;
       const liens = { YouTube: a.youtube, TikTok: a.tiktok, Instagram: a.instagram, Facebook: a.facebook, Spotify: a.spotify };
       return `<article class="carte">${a.photo ? `<img class="artiste-photo" src="${esc(a.photo)}" alt="${esc(a.nom)}">` : `<div class="vide" style="aspect-ratio:1">Photo à venir</div>`}
         <h3>${esc(a.nom)}</h3>${a.statut ? `<span class="etiquette" style="align-self:flex-start">${esc(a.statut)}</span>` : ""}<p style="margin:0">${esc(a.bio)}</p><div class="reseaux">${liensReseaux(liens, (stats.artistes || {})[a.id])}</div>
@@ -380,7 +392,7 @@ const RENDUS = {
           <div class="entete-artiste">${photo(choisi)}<div><h2 style="margin:0">${esc(choisi.nom)}</h2><p class="meta" style="margin:.3rem 0 0">${esc(choisi.bio)}</p></div></div>` +
           (() => { const l = prods.filter((p) => (p.artistes || []).includes(choisi.id)); const vues = l.reduce((t, p) => t + (Number(p.vues) || 0), 0);
             return l.length ? `<h3>Sur la chaîne LK PRODUCTION</h3><div class="chiffres">${chiffre(l.length, "sortie" + (l.length > 1 ? "s" : ""))}${chiffre(vues, "vues cumulées")}</div>
-              <ul class="sorties" style="margin:.8rem 0 1.6rem">${trierParDate(l).map((p) => `<li><a href="${esc(p.youtube)}" target="_blank" rel="noopener">${esc(p.titre)}</a> <span class="meta">· ${nombre(p.vues)} vues · ${dateFr(p.date)}</span></li>`).join("")}</ul>` : ""; })() +
+              <ul class="sorties" style="margin:.8rem 0 1.6rem">${trierParDate(l).map((p) => `<li><a href="${esc(p.youtube)}" target="_blank" rel="noopener">${esc(p.titre)}</a> <span class="meta">· ${dateFr(p.date)}</span>${engagement(p)}</li>`).join("")}</ul>` : ""; })() +
           details((s.artistes || {})[choisi.id], { YouTube: choisi.youtube, TikTok: choisi.tiktok, Facebook: choisi.facebook, Instagram: choisi.instagram, Spotify: choisi.spotify });
       else zone.innerHTML = onglets("artistes") + `<h2>Chiffres des artistes</h2><p class="sous-titre">Choisis un artiste pour voir ses statistiques.</p>
           <div class="grille">${artistes.map((a) => `<a class="carte lien-carte" href="#a-${esc(a.id)}">${photo(a)}<h3 style="margin:0">${esc(a.nom)}</h3><span class="voir">Voir ses chiffres →</span></a>`).join("") || "<p>Aucun artiste pour l'instant.</p>"}</div>`;
