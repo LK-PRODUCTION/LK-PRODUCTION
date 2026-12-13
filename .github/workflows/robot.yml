@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 2 * * *"   # chaque nuit à 3 h (heure du Gabon)
   workflow_dispatch:       # bouton « Run workflow » pour le lancer à la main
+  push:                    # et dès que le robot lui-même est modifié
+    branches: [main]
+    paths: [".github/workflows/robot.yml", "robot/**"]
 
 permissions:
   contents: write
