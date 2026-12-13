@@ -322,3 +322,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .affiches a{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--bord);box-shadow:0 6px 18px rgba(0,0,0,.06);transition:transform .2s,box-shadow .2s}
 .affiches a:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(209,42,53,.15)}
 .affiches img{display:block;width:100%;height:auto}
+
+.affiches a{cursor:zoom-in}
+.visionneuse{position:fixed;inset:0;z-index:1000;background:rgba(10,10,10,.92);overflow:auto;display:flex;flex-direction:column;align-items:center;padding:3.5rem 1rem 1rem}
+.visionneuse img{max-width:100%;max-height:calc(100vh - 6rem);width:auto;height:auto;border-radius:10px;cursor:zoom-in;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.visionneuse.zoom{align-items:flex-start}
+.visionneuse.zoom img{max-width:none;max-height:none;width:min(1080px,200vw);cursor:zoom-out;margin:0 auto}
+.visionneuse-fermer{position:fixed;top:.8rem;right:.8rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#fff;font-size:1.2rem;cursor:pointer;z-index:1}
+.visionneuse-aide{color:#ddd;font-size:.85rem;margin:.6rem 0 0}
+.visionneuse.zoom .visionneuse-aide{display:none}

@@ -445,6 +445,24 @@ const RENDUS = {
   addEventListener("hashchange", () => setTimeout(apparitions, 50));
 })();
 
+/* Affiches : s'ouvrent en grand sur la page (toucher pour zoomer, ✕ ou Échap pour fermer) */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest(".affiches a");
+  if (!a) return;
+  e.preventDefault();
+  const v = document.createElement("div");
+  v.className = "visionneuse";
+  v.innerHTML = `<button type="button" class="visionneuse-fermer" aria-label="Fermer">✕</button><img src="${a.getAttribute("href")}" alt="${a.querySelector("img").alt}"><p class="visionneuse-aide">Touche l'image pour zoomer</p>`;
+  const fermer = () => { v.remove(); document.body.style.overflow = ""; removeEventListener("keydown", echap); };
+  const echap = (k) => { if (k.key === "Escape") fermer(); };
+  v.addEventListener("click", (k) => {
+    if (k.target.tagName === "IMG") v.classList.toggle("zoom");
+    else fermer();
+  });
+  addEventListener("keydown", echap);
+  document.body.style.overflow = "hidden";
+  document.body.appendChild(v);
+});
 document.addEventListener("click", (e) => {
   const f = e.target.closest(".yt-facade");
   if (f) f.outerHTML = `<iframe class="media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/${f.dataset.yt}?autoplay=1" title="Extrait" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
