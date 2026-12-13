@@ -11,10 +11,6 @@
  "journal": [
   "✔ contenu relu depuis le Google Sheet",
   "⚠ YouTube ignoré (pas de clé YT_API_KEY)",
-  "⚠ Facebook ignoré (pas de jeton FB_TOKEN)",
-  "✔ artistes.json mis à jour",
-  "✔ productions.json mis à jour",
-  "✔ services.json mis à jour",
-  "✔ stats.json mis à jour"
+  "⚠ Facebook ignoré (pas de jeton FB_TOKEN)"
  ]
 }
