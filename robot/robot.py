@@ -340,6 +340,10 @@ def main():
     robot = lire("robot")
     sheet_id = os.environ.get("SHEET_ID", "").strip() or robot.get("sheet_id", "")
     lignes_tiktok = depuis_sheet(sheet_id, d) if sheet_id else None
+    # vidéos retirées du site à la demande de LK PRODUCTION
+    ign = set(robot.get("ignorer", []))
+    for n in ("productions", "concepts", "beats"):
+        d[n] = [x for x in d[n] if vid(x.get("youtube") or x.get("extrait")) not in ign]
     for etape in (lambda: youtube(d, s, robot), lambda: facebook(d, s, robot), lambda: tiktok(lignes_tiktok, d, s)):
         try:
             etape()
