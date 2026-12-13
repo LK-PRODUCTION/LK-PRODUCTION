@@ -32,7 +32,7 @@ def lire(nom):
 
 def ecrire(nom, obj):
     p = DATA / f"{nom}.json"
-    neuf = json.dumps(obj, ensure_ascii=False, indent=1) + "\n"
+    neuf = re.sub(r"LK Production", "LK PRODUCTION", json.dumps(obj, ensure_ascii=False, indent=1) + "\n", flags=re.I)
     if p.read_text("utf-8") != neuf:
         p.write_text(neuf, "utf-8")
         log(f"✔ {nom}.json mis à jour")

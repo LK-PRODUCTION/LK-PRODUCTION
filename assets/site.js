@@ -1,4 +1,4 @@
-/* LK Production — script commun à toutes les pages.
+/* LK PRODUCTION — script commun à toutes les pages.
    Le contenu vient des fichiers du dossier /data (mis à jour automatiquement depuis le Google Sheet). */
 
 const PAGES = [
@@ -48,10 +48,10 @@ function lecteur(item, lien) {
 /* ---------- En-tête et pied de page ---------- */
 function entete() {
   const ici = location.pathname.split("/").pop() || "index.html";
-  const logo = SITE.logo ? `<img src="${esc(SITE.logo)}" alt="Logo LK Production">` : `<span class="pastille">LK</span>`;
+  const logo = SITE.logo ? `<img src="${esc(SITE.logo)}" alt="Logo LK PRODUCTION">` : `<span class="pastille">LK</span>`;
   document.body.insertAdjacentHTML("afterbegin", `
     <header class="entete"><div class="conteneur">
-      <a class="logo" href="index.html">${logo}<span>LK Production</span></a>
+      <a class="logo" href="index.html">${logo}<span>LK PRODUCTION</span></a>
       <ul class="menu">${PAGES.map(([h, t]) => `<li><a href="${h}" ${h === ici ? 'aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul>
     </div></header>`);
   const nav = document.getElementById("nav-accueil");
@@ -82,7 +82,7 @@ function entete() {
     </div>
     <button type="button" class="wa-flottant" aria-label="Contacter sur WhatsApp" aria-haspopup="dialog" aria-controls="volet" aria-expanded="false"><span class="wa-rond">${ICONE_WA}</span><span class="wa-texte"><small>Une question ? Un devis ?</small>Contacter sur WhatsApp</span></button>
     <footer class="pied"><div class="conteneur">
-      <div><strong>LK Production</strong> · LK Beatz · Label · Studio<br>WhatsApp +241 62 91 08 76 · <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><br>© ${new Date().getFullYear()} LK Production</div>
+      <div><strong>LK PRODUCTION</strong> · LK Beatz · Label · Studio<br>WhatsApp +241 62 91 08 76 · <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a><br>© ${new Date().getFullYear()} LK PRODUCTION</div>
       <div class="reseaux">${liensReseaux(SITE.reseaux.lk_production)}</div>
     </div></footer>`);
   voletWhatsApp();
@@ -114,7 +114,7 @@ function voletWhatsApp() {
   const fermer = () => { volet.classList.remove("ouvert"); fond.hidden = true; setTimeout(() => (volet.hidden = true), 250); bouton.focus(); };
   const majLien = () => {
     const nom = document.getElementById("wa-nom").value.trim(), msg = document.getElementById("wa-msg").value.trim();
-    document.getElementById("wa-envoyer").href = lienWA(`Bonjour LK Production${nom ? `, je suis ${nom}` : ""}. Je vous contacte depuis votre site.${msg ? "\n" + msg : ""}`);
+    document.getElementById("wa-envoyer").href = lienWA(`Bonjour LK PRODUCTION${nom ? `, je suis ${nom}` : ""}. Je vous contacte depuis votre site.${msg ? "\n" + msg : ""}`);
   };
   bouton.addEventListener("click", () => { const o = volet.hidden; o ? ouvrir() : fermer(); bouton.setAttribute("aria-expanded", o); });
   fond.addEventListener("click", fermer);
@@ -198,14 +198,14 @@ const RENDUS = {
     const [prods, beats, services, stats] = await Promise.all([charger("productions"), charger("beats"), charger("services"), charger("stats")]);
     document.getElementById("bio-prod").textContent = SITE.bio_lk_production;
     document.getElementById("bio-beatz").textContent = SITE.bio_lk_beatz;
-    if (SITE.logo) document.getElementById("grand-logo").innerHTML = `<img src="${esc(SITE.logo)}" alt="Logo LK Production">`;
+    if (SITE.logo) document.getElementById("grand-logo").innerHTML = `<img src="${esc(SITE.logo)}" alt="Logo LK PRODUCTION">`;
     const s = stats || {};
     const resume = (d) => `<div class="mini">${[["YouTube", d?.youtube?.abonnes], ["TikTok", d?.tiktok?.abonnes], ["Facebook", d?.facebook?.abonnes]].map(([n, v]) => `<div><strong>${nombre(v)}</strong><span>${n}</span></div>`).join("")}</div>`;
     const nbArt = Object.keys(s.artistes || {}).length;
     document.getElementById("chiffres").innerHTML =
-      `<a class="carte lien-carte" href="statistiques.html#lk-production"><h3>Chiffres de LK Production</h3>${resume(s.lk_production)}<span class="voir">Voir toutes les statistiques →</span></a>` +
+      `<a class="carte lien-carte" href="statistiques.html#lk-production"><h3>Chiffres de LK PRODUCTION</h3>${resume(s.lk_production)}<span class="voir">Voir toutes les statistiques →</span></a>` +
       `<a class="carte lien-carte" href="statistiques.html#lk-beatz"><h3>Chiffres de LK Beatz</h3>${resume(s.lk_beatz)}<span class="voir">Voir toutes les statistiques →</span></a>` +
-      `<a class="carte lien-carte" href="statistiques.html#artistes"><h3>Chiffres des artistes</h3><p class="meta" style="margin:0">${nbArt} artiste${nbArt > 1 ? "s" : ""} du label LK Production. Choisis un artiste pour voir ses chiffres YouTube, TikTok et Facebook.</p><span class="voir">Voir les artistes →</span></a>`;
+      `<a class="carte lien-carte" href="statistiques.html#artistes"><h3>Chiffres des artistes</h3><p class="meta" style="margin:0">${nbArt} artiste${nbArt > 1 ? "s" : ""} du label LK PRODUCTION. Choisis un artiste pour voir ses chiffres YouTube, TikTok et Facebook.</p><span class="voir">Voir les artistes →</span></a>`;
     document.getElementById("dernieres").innerHTML = trierParDate(prods).slice(0, 3).map(carteProduction).join("");
     document.getElementById("apercu-beats").innerHTML = (beats || []).filter((x) => String(x.disponible).toLowerCase() !== "non").slice(0, 3).map(carteBeat).join("");
     document.getElementById("apercu-services").innerHTML = Object.entries(groupes(services || [])).map(([cat, l]) => `<a class="carte lien-carte" href="services.html"><h3>${esc(cat)}</h3><div class="meta">${l.map((x) => esc(x.service)).join(" · ")}</div><div class="prix">dès ${fcfa(Math.min(...l.map((x) => x.prix)))}</div></a>`).join("");
@@ -271,7 +271,7 @@ const RENDUS = {
       </label>`;
     const D = SITE.distribution;
     if (D) document.getElementById("distribution").innerHTML = `<h2>OFFRES DE DISTRIBUTION</h2><p class="sous-titre">${esc(D.intro)}</p>
-      <div class="grille" style="margin-top:1rem">${D.packs.map((p) => `<article class="carte pack"><h3>${esc(p.nom)}</h3><div class="commission"><strong>${esc(p.commission)}</strong> commission LK Production</div>
+      <div class="grille" style="margin-top:1rem">${D.packs.map((p) => `<article class="carte pack"><h3>${esc(p.nom)}</h3><div class="commission"><strong>${esc(p.commission)}</strong> commission LK PRODUCTION</div>
         <ul>${p.lignes.map((l) => `<li>${esc(l)}</li>`).join("")}</ul><div class="mention cadeau">${ICONES.cadeau}<span>${esc(D.cadeau)}</span></div>
         <ul class="avantages">${D.avantages.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></article>`).join("")}</div>
       <p class="meta" style="margin-top:.8rem">Ajoute le pack de ton choix à ton devis ci-dessous.</p>`;
@@ -324,7 +324,7 @@ const RENDUS = {
       zone.querySelectorAll(".cat-tuile[data-cat]").forEach((t) => { const n = choisis.filter((x) => slug(x.s.categorie) === t.dataset.cat).length; const b = t.querySelector(".badge"); if (b) { b.hidden = !n; b.textContent = n; } });
       document.getElementById("total").textContent = fcfa(total);
       document.getElementById("total-mobile").textContent = fcfa(total);
-      const msg = "Bonjour LK Production, voici mon devis composé sur votre site :\n" + Object.entries(parCat).map(([c, l]) => `\n*${c}*\n` + l.map((x) => `• ${x.s.service} × ${x.q} ${x.s.unite}${x.q > 1 ? "s" : ""} = ${x.s.a_partir_de ? "à partir de " : ""}${fcfa(x.s.prix * x.q)}${x.s.pourcentage ? ` (+ ${x.s.pourcentage} % des revenus)` : ""}${x.s.note ? ` (${x.s.note})` : ""}`).join("\n")).join("\n") + `\n\nTotal : ${fcfa(total)}\nEst-il possible d'avoir une réduction ?`;
+      const msg = "Bonjour LK PRODUCTION, voici mon devis composé sur votre site :\n" + Object.entries(parCat).map(([c, l]) => `\n*${c}*\n` + l.map((x) => `• ${x.s.service} × ${x.q} ${x.s.unite}${x.q > 1 ? "s" : ""} = ${x.s.a_partir_de ? "à partir de " : ""}${fcfa(x.s.prix * x.q)}${x.s.pourcentage ? ` (+ ${x.s.pourcentage} % des revenus)` : ""}${x.s.note ? ` (${x.s.note})` : ""}`).join("\n")).join("\n") + `\n\nTotal : ${fcfa(total)}\nEst-il possible d'avoir une réduction ?`;
       const btn = document.getElementById("envoyer");
       btn.href = lienWA(msg);
       btn.toggleAttribute("aria-disabled", !choisis.length);
@@ -369,17 +369,17 @@ const RENDUS = {
         <h3 style="margin-top:1.4rem">TikTok</h3><div class="chiffres">${chiffre(d?.tiktok?.abonnes, "abonnés", d?.tiktok?.maj)}${chiffre(d?.tiktok?.jaime, "mentions J'aime", d?.tiktok?.maj)}${chiffre(d?.tiktok?.videos, "vidéos", d?.tiktok?.maj)}</div>
         <h3 style="margin-top:1.4rem">Facebook</h3><div class="chiffres">${chiffre(d?.facebook?.abonnes, "abonnés de la page", d?.facebook?.maj)}</div>
         <div class="reseaux" style="margin-top:1.4rem">${liensReseaux(reseaux)}</div>`;
-    const onglets = (actif) => `<nav class="onglets">${[["lk-production", "LK Production"], ["lk-beatz", "LK Beatz"], ["artistes", "Artistes du label"]].map(([h, t]) => `<a href="#${h}" ${actif === h ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
+    const onglets = (actif) => `<nav class="onglets">${[["lk-production", "LK PRODUCTION"], ["lk-beatz", "LK Beatz"], ["artistes", "Artistes du label"]].map(([h, t]) => `<a href="#${h}" ${actif === h ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
     const photo = (a) => a.photo ? `<img class="artiste-photo" src="${esc(a.photo)}" alt="${esc(a.nom)}">` : `<div class="vide" style="aspect-ratio:1">${esc(a.nom.slice(0, 1))}</div>`;
     const vue = () => {
       const h = location.hash.slice(1) || "lk-production";
       const choisi = artistes.find((a) => h === "a-" + a.id);
-      if (h === "lk-production") zone.innerHTML = onglets(h) + `<h2>Chiffres de LK Production</h2>` + details(s.lk_production, SITE.reseaux.lk_production);
+      if (h === "lk-production") zone.innerHTML = onglets(h) + `<h2>Chiffres de LK PRODUCTION</h2>` + details(s.lk_production, SITE.reseaux.lk_production);
       else if (h === "lk-beatz") zone.innerHTML = onglets(h) + `<h2>Chiffres de LK Beatz</h2>` + details(s.lk_beatz, SITE.reseaux.lk_beatz);
       else if (choisi) zone.innerHTML = onglets("artistes") + `<a href="#artistes" class="retour">← Tous les artistes</a>
           <div class="entete-artiste">${photo(choisi)}<div><h2 style="margin:0">${esc(choisi.nom)}</h2><p class="meta" style="margin:.3rem 0 0">${esc(choisi.bio)}</p></div></div>` +
           (() => { const l = prods.filter((p) => (p.artistes || []).includes(choisi.id)); const vues = l.reduce((t, p) => t + (Number(p.vues) || 0), 0);
-            return l.length ? `<h3>Sur la chaîne LK Production</h3><div class="chiffres">${chiffre(l.length, "sortie" + (l.length > 1 ? "s" : ""))}${chiffre(vues, "vues cumulées")}</div>
+            return l.length ? `<h3>Sur la chaîne LK PRODUCTION</h3><div class="chiffres">${chiffre(l.length, "sortie" + (l.length > 1 ? "s" : ""))}${chiffre(vues, "vues cumulées")}</div>
               <ul class="sorties" style="margin:.8rem 0 1.6rem">${trierParDate(l).map((p) => `<li><a href="${esc(p.youtube)}" target="_blank" rel="noopener">${esc(p.titre)}</a> <span class="meta">· ${nombre(p.vues)} vues · ${dateFr(p.date)}</span></li>`).join("")}</ul>` : ""; })() +
           details((s.artistes || {})[choisi.id], { YouTube: choisi.youtube, TikTok: choisi.tiktok, Facebook: choisi.facebook, Instagram: choisi.instagram, Spotify: choisi.spotify });
       else zone.innerHTML = onglets("artistes") + `<h2>Chiffres des artistes</h2><p class="sous-titre">Choisis un artiste pour voir ses statistiques.</p>
@@ -391,7 +391,7 @@ const RENDUS = {
   },
 
   async contact() {
-    document.getElementById("wa").href = lienWA("Bonjour LK Production, je vous contacte depuis votre site.");
+    document.getElementById("wa").href = lienWA("Bonjour LK PRODUCTION, je vous contacte depuis votre site.");
     document.getElementById("numero").textContent = "+" + SITE.whatsapp.replace(/^(\d{3})(\d{2})(\d{2})(\d{2})(\d{2})$/, "$1 $2 $3 $4 $5");
     const m = document.getElementById("email"); m.href = "mailto:" + SITE.email; m.textContent = SITE.email;
     document.getElementById("res-prod").innerHTML = liensReseaux(SITE.reseaux.lk_production);
