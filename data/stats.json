@@ -1,10 +1,10 @@
 {
  "lk_production": {
   "youtube": {
-   "abonnes": 454,
+   "abonnes": 456,
    "vues": 21882,
    "videos": 27,
-   "maj": "2026-12-19"
+   "maj": "2026-12-20"
   },
   "facebook": {
    "abonnes": 164,
@@ -20,9 +20,9 @@
  "lk_beatz": {
   "youtube": {
    "abonnes": 4830,
-   "vues": 423042,
+   "vues": 423530,
    "videos": 282,
-   "maj": "2026-12-19"
+   "maj": "2026-12-20"
   },
   "facebook": {
    "abonnes": 114,
@@ -41,7 +41,7 @@
     "abonnes": 1120,
     "vues": 43651,
     "videos": 16,
-    "maj": "2026-12-19"
+    "maj": "2026-12-20"
    },
    "facebook": {
     "abonnes": 2000,
@@ -59,7 +59,7 @@
     "abonnes": 184,
     "vues": 3463,
     "videos": 5,
-    "maj": "2026-12-19"
+    "maj": "2026-12-20"
    },
    "facebook": {
     "abonnes": null,
@@ -75,9 +75,9 @@
   "mawa": {
    "youtube": {
     "abonnes": 542,
-    "vues": 22103,
+    "vues": 22121,
     "videos": 5,
-    "maj": "2026-12-19"
+    "maj": "2026-12-20"
    },
    "facebook": {
     "abonnes": null,
@@ -93,9 +93,9 @@
   "yogo-sante": {
    "youtube": {
     "abonnes": 5010,
-    "vues": 602417,
+    "vues": 602577,
     "videos": 28,
-    "maj": "2026-12-19"
+    "maj": "2026-12-20"
    },
    "facebook": {
     "abonnes": 347,
@@ -110,10 +110,10 @@
   },
   "plaza": {
    "youtube": {
-    "abonnes": 95,
-    "vues": 1829,
+    "abonnes": 96,
+    "vues": 1833,
     "videos": 3,
-    "maj": "2026-12-19"
+    "maj": "2026-12-20"
    },
    "facebook": {
     "abonnes": null,
@@ -128,10 +128,10 @@
   },
   "general-corbeau": {
    "youtube": {
-    "abonnes": 11,
+    "abonnes": 12,
     "vues": 231,
     "videos": 1,
-    "maj": "2026-12-19"
+    "maj": "2026-12-20"
    },
    "facebook": {
     "abonnes": null,
@@ -147,9 +147,9 @@
   "petit-pape-sia": {
    "youtube": {
     "abonnes": 169,
-    "vues": 5399,
+    "vues": 5418,
     "videos": 6,
-    "maj": "2026-12-19"
+    "maj": "2026-12-20"
    },
    "facebook": {
     "abonnes": null,
