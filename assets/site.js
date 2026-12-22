@@ -401,7 +401,7 @@ const RENDUS = {
     const zone = document.getElementById("stats");
     const details = (d, reseaux) => `
         <h3>YouTube</h3><div class="chiffres">${chiffre(d?.youtube?.abonnes, "abonnés", d?.youtube?.maj)}${chiffre(d?.youtube?.vues, "vues totales", d?.youtube?.maj)}${chiffre(d?.youtube?.videos, "vidéos", d?.youtube?.maj)}</div>
-        <h3 style="margin-top:1.4rem">TikTok</h3><div class="chiffres">${chiffre(d?.tiktok?.abonnes, "abonnés", d?.tiktok?.maj)}${chiffre(d?.tiktok?.jaime, "mentions J'aime", d?.tiktok?.maj)}${chiffre(d?.tiktok?.videos, "vidéos", d?.tiktok?.maj)}</div>
+        <h3 style="margin-top:1.4rem">TikTok</h3><div class="chiffres">${chiffre(d?.tiktok?.abonnes, "abonnés", d?.tiktok?.maj)}${chiffre(d?.tiktok?.jaime, "mentions J'aime", d?.tiktok?.maj)}${chiffre(d?.tiktok?.videos, "vidéos", d?.tiktok?.videos_maj || d?.tiktok?.maj)}</div>
         <h3 style="margin-top:1.4rem">Facebook</h3><div class="chiffres">${chiffre(d?.facebook?.abonnes, "abonnés de la page", d?.facebook?.maj)}</div>
         <div class="reseaux" style="margin-top:1.4rem">${liensReseaux(reseaux)}</div>`;
     const onglets = (actif) => `<nav class="onglets">${[["lk-production", "LK PRODUCTION"], ["lk-beatz", "LK Beatz"], ["artistes", "Artistes du label"]].map(([h, t]) => `<a href="#${h}" ${actif === h ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
