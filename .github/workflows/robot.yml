@@ -22,7 +22,6 @@ jobs:
       - name: Mettre à jour les données
         env:
           YT_API_KEY: ${{ secrets.LKPROD || secrets.YT_API_KEY }}
-          FB_TOKEN: ${{ secrets.FB_TOKEN }}
         run: python robot/robot.py
       - name: Enregistrer les changements
         run: |

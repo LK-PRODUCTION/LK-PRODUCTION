@@ -4,12 +4,13 @@ Chaque nuit (GitHub Actions) il :
   1. lit le Google Sheet « LK Production – Site » (s'il est partagé par lien) ;
   2. récupère les chiffres YouTube (abonnés, vues, vidéos) et les vues de chaque vidéo ;
   3. ajoute les nouvelles vidéos des chaînes (LK Production, LK Beatz, artistes) sans doublon ;
-  4. récupère les abonnés Facebook des pages (si un jeton est fourni) ;
-  5. recopie les derniers chiffres TikTok saisis dans l'onglet « Stats TikTok ».
+  4. lit les abonnés Facebook dans le module public « Page Plugin » (sans clé) ;
+  5. recopie les chiffres TikTok saisis dans l'onglet « Stats TikTok » s'ils sont plus récents,
+     puis lit abonnés et J'aime dans le module public d'intégration TikTok (sans clé).
 Tout ce qui manque (clé, Sheet non partagé…) est simplement sauté.
 Aucune dépendance : Python 3 seul.
 """
-import csv, io, json, os, re, sys, unicodedata, urllib.parse, urllib.request
+import csv, html, io, json, os, re, shutil, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -17,7 +18,6 @@ RACINE = Path(__file__).resolve().parent.parent
 DATA = RACINE / "data"
 AUJ = date.today().isoformat()
 YT_KEY = os.environ.get("YT_API_KEY", "").strip()
-FB_TOKEN = os.environ.get("FB_TOKEN", "").strip()
 journal = []
 
 
@@ -299,25 +299,60 @@ def youtube(d, s, robot):
     log(f"✔ vues, J'aime et commentaires mis à jour pour {len(infos)} vidéos")
 
 
-# ---------------------------------------------------------------- 4. Facebook
-def facebook(d, s, robot):
-    pages = robot.get("facebook_pages", {})
-    if not FB_TOKEN or not pages:
-        log("⚠ Facebook ignoré (pas de jeton FB_TOKEN)")
-        return
-    for cle, page in pages.items():
+# ---------------------------------------------------------------- 4. Facebook (module public)
+def get_texte(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; lk-robot)", "Accept-Language": "en-US"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def comptes(d, reseau):
+    """(clé dans stats.json, lien) de chaque compte renseigné pour ce réseau."""
+    res = d["site"]["reseaux"]
+    liste = [(c, res[c].get(reseau)) for c in ("lk_production", "lk_beatz")]
+    liste += [(a["id"], a.get(reseau.lower())) for a in d["artistes"]]
+    return [(c, l) for c, l in liste if l]
+
+
+def cible_de(s, cle):
+    return s[cle] if cle in s else s.setdefault("artistes", {}).setdefault(cle, {})
+
+
+def abonnes_affiches(page):
+    """« 164 followers », « 1,234 followers » ou « 2.1K followers » -> nombre."""
+    texte = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", page)))
+    m = re.search(r"(\d[\d.,]*)\s*([KM]?)\s+followers?\b", texte)
+    if not m:
+        return None
+    n = float(m.group(1).replace(",", "").rstrip("."))
+    return round(n * {"": 1, "K": 1_000, "M": 1_000_000}[m.group(2)])
+
+
+def page_dans_chrome(url):
+    """Certaines pages ne s'affichent qu'avec JavaScript : on les ouvre dans Chrome (présent sur GitHub)."""
+    chrome = shutil.which("google-chrome") or shutil.which("chromium")
+    if not chrome:
+        return ""
+    return subprocess.run([chrome, "--headless=new", "--no-sandbox", "--lang=en-US", "--virtual-time-budget=15000",
+                           "--dump-dom", url], capture_output=True, text=True, timeout=60).stdout
+
+
+def facebook(d, s):
+    for cle, page in comptes(d, "Facebook"):
+        url = "https://www.facebook.com/plugins/page.php?" + urllib.parse.urlencode(
+            {"href": page, "width": 340, "height": 130, "locale": "en_US"})
         try:
-            r = get_json(f"https://graph.facebook.com/v21.0/{page}?fields=followers_count,fan_count&access_token={FB_TOKEN}")
-            n = r.get("followers_count") or r.get("fan_count")
-            cible = s[cle] if cle in s else s.setdefault("artistes", {}).setdefault(cle, {})
-            cible["facebook"] = {"abonnes": n, "maj": AUJ}
+            n = abonnes_affiches(get_texte(url)) or abonnes_affiches(page_dans_chrome(url))
+            if not n:
+                raise RuntimeError("nombre d'abonnés introuvable")
+            cible_de(s, cle)["facebook"] = {"abonnes": n, "maj": AUJ}
             log(f"✔ Facebook {cle} : {n}")
-        except Exception as e:  # noqa: BLE001
-            log(f"⚠ Facebook {cle} ignoré ({e})")
+        except Exception as e:  # noqa: BLE001  l'ancien chiffre reste affiché avec sa date
+            log(f"⚠ Facebook {cle} inchangé ({e})")
 
 
-# ---------------------------------------------------------------- 5. TikTok (saisi à la main)
-def tiktok(lignes, d, s):
+# ---------------------------------------------------------------- 5. TikTok
+def tiktok_sheet(lignes, d, s):
     if not lignes:
         return
     cles = {"lk production": "lk_production", "lk prod": "lk_production", "lk beatz": "lk_beatz"}
@@ -328,10 +363,37 @@ def tiktok(lignes, d, s):
         if not cle:
             log(f"⚠ TikTok : compte inconnu « {r['compte']} »")
             continue
-        cible = s[cle] if cle in s else s.setdefault("artistes", {}).setdefault(cle, {})
+        cible = cible_de(s, cle)
+        if (r.get("date") or AUJ) < ((cible.get("tiktok") or {}).get("maj") or ""):
+            continue  # un chiffre plus récent est déjà affiché
         cible["tiktok"] = {"abonnes": nombre(r.get("abonnes")), "jaime": nombre(r.get("jaime")),
                            "videos": nombre(r.get("videos")), "maj": r.get("date") or AUJ}
-    log("✔ chiffres TikTok recopiés")
+    log("✔ chiffres TikTok du Google Sheet relus")
+
+
+def tiktok(d, s, pause=20):
+    """Abonnés et J'aime via le module public d'intégration. TikTok limite le rythme : on espace les demandes."""
+    a_lire = comptes(d, "TikTok")
+    for essai in range(2):
+        rates = []
+        for k, (cle, url) in enumerate(a_lire):
+            if k or essai:
+                time.sleep(pause * (1 + essai))
+            try:
+                m = re.search(r"/@([\w.-]+)", url)
+                page = get_texte("https://www.tiktok.com/embed/@" + m.group(1))
+                abonnes, jaime = (int(re.search(rf'"{c}":(\d+)', page).group(1)) for c in ("followerCount", "heartCount"))
+            except Exception as e:  # noqa: BLE001  l'ancien chiffre reste affiché avec sa date
+                rates.append((cle, url))
+                if essai:
+                    log(f"⚠ TikTok {cle} inchangé ({e})")
+                continue
+            t = cible_de(s, cle).get("tiktok") or {}
+            # le module ne donne pas le nombre de vidéos : on garde l'ancien avec sa propre date
+            cible_de(s, cle)["tiktok"] = {"abonnes": abonnes, "jaime": jaime, "videos": t.get("videos"),
+                                          "videos_maj": t.get("videos_maj") or t.get("maj"), "maj": AUJ}
+            log(f"✔ TikTok {cle} : {abonnes}")
+        a_lire = rates
 
 
 def main():
@@ -344,7 +406,8 @@ def main():
     ign = set(robot.get("ignorer", []))
     for n in ("productions", "concepts", "beats"):
         d[n] = [x for x in d[n] if vid(x.get("youtube") or x.get("extrait")) not in ign]
-    for etape in (lambda: youtube(d, s, robot), lambda: facebook(d, s, robot), lambda: tiktok(lignes_tiktok, d, s)):
+    for etape in (lambda: youtube(d, s, robot), lambda: facebook(d, s),
+                  lambda: tiktok_sheet(lignes_tiktok, d, s), lambda: tiktok(d, s)):
         try:
             etape()
         except Exception as e:  # noqa: BLE001  une étape en panne n'empêche pas les autres

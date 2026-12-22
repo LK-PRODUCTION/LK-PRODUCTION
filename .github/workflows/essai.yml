@@ -1,4 +1,4 @@
-name: Essai lecture publique
+name: Essai du robot
 on:
   push:
     branches: [claude/project-thread-qpzkb0]
@@ -7,20 +7,13 @@ jobs:
   essai:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          cat > e.py <<'P'
-          import re,urllib.request,urllib.parse,html
-          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
-          def g(u):
-              try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA,"Accept-Language":"en-US"}),timeout=15).read().decode("utf-8","replace")
-              except Exception as e: return "ERR %s"%e
-          for u in "lk.prod_newg lk_beatz.flp luckado_ luckado_officiel djonkidb mawaoff yogosante241 plaza_officiel gnral.corbeau petitpapsia".split():
-              t=g("https://www.tiktok.com/embed/@"+u)
-              print("TT",u,len(t),re.findall(r'"(?:uniqueId|followerCount|heartCount|videoCount)":"?[^,"]+',t)[:6],t[:80] if len(t)<500 else "")
-          P="https://www.facebook.com/"
-          for h in ["Luckado241","profile.php?id=61555843335004","people/Yogo-sante-Officiel/61555843335004/","61555843335004"]:
-              t=g(P+"plugins/page.php?"+urllib.parse.urlencode({"href":P+h,"width":340,"height":130,"locale":"en_US"}))
-              v=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>","",t)))
-              print("PLUG",h,len(t),re.findall(r"[\d.,KM]+ followers",t),html.unescape(v)[:200])
+          cat > /tmp/e.py <<'P'
+          import sys, json; sys.path.insert(0, "robot")
+          import robot as r
+          d={n:r.lire(n) for n in ("site","artistes")}; s=r.lire("stats")
+          r.facebook(d,s); r.tiktok(d,s)
+          print("STATS", json.dumps(s))
           P
-          python3 e.py
+          python3 -u /tmp/e.py
