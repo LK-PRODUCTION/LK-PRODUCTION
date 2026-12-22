@@ -1,0 +1,20 @@
+name: Essai lecture publique
+on:
+  push:
+    branches: [claude/project-thread-qpzkb0]
+permissions: {contents: read}
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
+          for u in lk_beatz.flp yogosante241; do
+            curl -sL -A "$UA" -o t.html -w "TT $u %{http_code} %{size_download}\n" "https://www.tiktok.com/embed/@$u"
+            grep -oiE '.{60}(followerCount|heartCount|videoCount|followers).{80}' t.html | head -5
+          done
+          for p in "https%3A%2F%2Fwww.facebook.com%2Flkbeatz241" "https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100086926034652" "https%3A%2F%2Fwww.facebook.com%2FLuckado241" "https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61555843335004"; do
+            curl -sL -A "$UA" -H "Accept-Language: en-US" -o f.html -w "FB $p %{http_code} %{size_download}\n" "https://www.facebook.com/plugins/page.php?href=$p&width=340&height=130&locale=en_US"
+            grep -oiE '.{60}[0-9][0-9.,KM]* (followers|likes).{20}' f.html | head -3
+            sed 's/<script.*<\/script>//g; s/<[^>]*>/ /g' f.html | tr -s ' \n' ' ' | tail -c 200; echo
+          done
