@@ -8,13 +8,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
+          cat > e.py <<'P'
+          import re,urllib.request,urllib.parse,html
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
-          for u in lk_beatz.flp yogosante241; do
-            curl -sL -A "$UA" -o t.html -w "TT $u %{http_code} %{size_download}\n" "https://www.tiktok.com/embed/@$u"
-            grep -oiE '.{60}(followerCount|heartCount|videoCount|followers).{80}' t.html | head -5
-          done
-          for p in "https%3A%2F%2Fwww.facebook.com%2Flkbeatz241" "https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D100086926034652" "https%3A%2F%2Fwww.facebook.com%2FLuckado241" "https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61555843335004"; do
-            curl -sL -A "$UA" -H "Accept-Language: en-US" -o f.html -w "FB $p %{http_code} %{size_download}\n" "https://www.facebook.com/plugins/page.php?href=$p&width=340&height=130&locale=en_US"
-            grep -oiE '.{60}[0-9][0-9.,KM]* (followers|likes).{20}' f.html | head -3
-            sed 's/<script.*<\/script>//g; s/<[^>]*>/ /g' f.html | tr -s ' \n' ' ' | tail -c 200; echo
-          done
+          def g(u):
+              try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA,"Accept-Language":"en-US"}),timeout=15).read().decode("utf-8","replace")
+              except Exception as e: return "ERR %s"%e
+          for u in "lk.prod_newg lk_beatz.flp luckado_ luckado_officiel djonkidb mawaoff yogosante241 plaza_officiel gnral.corbeau petitpapsia".split():
+              t=g("https://www.tiktok.com/embed/@"+u)
+              print("TT",u,len(t),re.findall(r'"(?:uniqueId|followerCount|heartCount|videoCount)":"?[^,"]+',t)[:6],t[:80] if len(t)<500 else "")
+          P="https://www.facebook.com/"
+          for h in ["Luckado241","profile.php?id=61555843335004","people/Yogo-sante-Officiel/61555843335004/","61555843335004"]:
+              t=g(P+"plugins/page.php?"+urllib.parse.urlencode({"href":P+h,"width":340,"height":130,"locale":"en_US"}))
+              v=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>","",t)))
+              print("PLUG",h,len(t),re.findall(r"[\d.,KM]+ followers",t),html.unescape(v)[:200])
+          P
+          python3 e.py
