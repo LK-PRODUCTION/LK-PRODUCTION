@@ -1,40 +1,40 @@
 {
  "lk_production": {
   "youtube": {
-   "abonnes": 458,
-   "vues": 23105,
+   "abonnes": 459,
+   "vues": 23466,
    "videos": 27,
-   "maj": "2026-12-28"
+   "maj": "2026-12-29"
   },
   "facebook": {
    "abonnes": 164,
-   "maj": "2026-12-28"
+   "maj": "2026-12-29"
   },
   "tiktok": {
    "abonnes": 1467,
-   "jaime": 7681,
+   "jaime": 7682,
    "videos": 78,
    "videos_maj": "2026-12-22",
-   "maj": "2026-12-28"
+   "maj": "2026-12-29"
   }
  },
  "lk_beatz": {
   "youtube": {
-   "abonnes": 4840,
-   "vues": 425924,
+   "abonnes": 4850,
+   "vues": 426252,
    "videos": 282,
-   "maj": "2026-12-28"
+   "maj": "2026-12-29"
   },
   "facebook": {
    "abonnes": 114,
-   "maj": "2026-12-28"
+   "maj": "2026-12-29"
   },
   "tiktok": {
-   "abonnes": 1422,
+   "abonnes": 1429,
    "jaime": 15800,
    "videos": 24,
    "videos_maj": "2026-12-22",
-   "maj": "2026-12-28"
+   "maj": "2026-12-29"
   }
  },
  "artistes": {
@@ -43,11 +43,11 @@
     "abonnes": 1120,
     "vues": 43651,
     "videos": 16,
-    "maj": "2026-12-28"
+    "maj": "2026-12-29"
    },
    "facebook": {
     "abonnes": 2000,
-    "maj": "2026-12-28"
+    "maj": "2026-12-29"
    },
    "tiktok": {
     "abonnes": 4454,
@@ -62,7 +62,7 @@
     "abonnes": 184,
     "vues": 3464,
     "videos": 5,
-    "maj": "2026-12-28"
+    "maj": "2026-12-29"
    },
    "facebook": {
     "abonnes": null,
@@ -70,105 +70,105 @@
    },
    "tiktok": {
     "abonnes": 2325,
-    "jaime": 4816,
+    "jaime": 4818,
     "videos": 93,
     "videos_maj": "2026-12-22",
-    "maj": "2026-12-28"
+    "maj": "2026-12-29"
    }
   },
   "mawa": {
    "youtube": {
     "abonnes": 544,
-    "vues": 22552,
-    "videos": 5,
-    "maj": "2026-12-28"
+    "vues": 22589,
+    "videos": 6,
+    "maj": "2026-12-29"
    },
    "facebook": {
     "abonnes": null,
     "maj": null
    },
    "tiktok": {
-    "abonnes": 3323,
+    "abonnes": 3324,
     "jaime": 54100,
     "videos": 9,
     "videos_maj": "2026-12-22",
-    "maj": "2026-12-27"
+    "maj": "2026-12-29"
    }
   },
   "yogo-sante": {
    "youtube": {
     "abonnes": 5010,
-    "vues": 603678,
+    "vues": 603820,
     "videos": 28,
-    "maj": "2026-12-28"
+    "maj": "2026-12-29"
    },
    "facebook": {
     "abonnes": 346,
-    "maj": "2026-12-28"
+    "maj": "2026-12-29"
    },
    "tiktok": {
     "abonnes": 13400,
     "jaime": 145100,
     "videos": 445,
     "videos_maj": "2026-12-22",
-    "maj": "2026-12-28"
+    "maj": "2026-12-29"
    }
   },
   "plaza": {
    "youtube": {
     "abonnes": 96,
-    "vues": 1865,
+    "vues": 1871,
     "videos": 3,
-    "maj": "2026-12-28"
+    "maj": "2026-12-29"
    },
    "facebook": {
     "abonnes": null,
     "maj": null
    },
    "tiktok": {
-    "abonnes": 1125,
+    "abonnes": 1126,
     "jaime": 3511,
     "videos": 35,
     "videos_maj": "2026-12-22",
-    "maj": "2026-12-28"
+    "maj": "2026-12-29"
    }
   },
   "general-corbeau": {
    "youtube": {
     "abonnes": 15,
-    "vues": 232,
+    "vues": 234,
     "videos": 1,
-    "maj": "2026-12-28"
+    "maj": "2026-12-29"
    },
    "facebook": {
     "abonnes": null,
     "maj": null
    },
    "tiktok": {
-    "abonnes": 1819,
+    "abonnes": 1823,
     "jaime": 12000,
     "videos": 10,
     "videos_maj": "2026-12-22",
-    "maj": "2026-12-28"
+    "maj": "2026-12-29"
    }
   },
   "petit-pape-sia": {
    "youtube": {
     "abonnes": 172,
-    "vues": 5628,
+    "vues": 5637,
     "videos": 6,
-    "maj": "2026-12-28"
+    "maj": "2026-12-29"
    },
    "facebook": {
     "abonnes": null,
     "maj": null
    },
    "tiktok": {
-    "abonnes": 2641,
+    "abonnes": 2639,
     "jaime": 12500,
     "videos": 43,
     "videos_maj": "2026-12-22",
-    "maj": "2026-12-27"
+    "maj": "2026-12-29"
    }
   }
  }
